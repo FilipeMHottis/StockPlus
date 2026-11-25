@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+ENV/
+env/
+
+# Distribuição / empacotamento
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Linters / Type checkers
+.mypy_cache/
+.ruff_cache/
+
+# Banco local / SQLite (caso usado em testes)
+*.db
+*.sqlite3
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
