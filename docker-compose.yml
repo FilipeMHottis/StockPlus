@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    container_name: stockplus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stockplus}
+      POSTGRES_USER: ${POSTGRES_USER:-stockplus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stockplus_dev_password}
+      TZ: America/Sao_Paulo
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - stockplus_pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-test:
+    profiles: ["test"]
+    image: docker.io/library/postgres:16-alpine
+    container_name: stockplus-postgres-test
+    restart: unless-stopped
+    env_file:
+      - .env.test
+    environment:
+      TZ: America/Sao_Paulo
+    ports:
+      - "${POSTGRES_TEST_PORT:-5433}:5432"
+    volumes:
+      - stockplus_test_pgdata:/var/lib/postgresql/data
+      - ./database/init/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/init/02_essential_seed.sql:/docker-entrypoint-initdb.d/02_essential_seed.sql:ro
+      - ./database/seeds/test_data.sql:/docker-entrypoint-initdb.d/99_test_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  stockplus_pgdata:
+    name: stockplus_pgdata
+  stockplus_test_pgdata:
+    name: stockplus_test_pgdata

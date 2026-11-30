@@ -4,6 +4,8 @@
 >
 > SGBD alvo: **PostgreSQL**
 >
+> Implementação SQL: [database/init/01_schema.sql](database/init/01_schema.sql) (schema em `snake_case` plural), [database/init/02_essential_seed.sql](database/init/02_essential_seed.sql) (dados essenciais) e [database/seeds/test_data.sql](database/seeds/test_data.sql) (dados fictícios de teste). Veja o guia de execução em [database/README.md](database/README.md).
+>
 > Este documento define todas as tabelas do banco de dados, seu propósito, relações, constraints e campos usados pelo Sistema de Gestão de Vendas (Stock Plus).
 
 ---

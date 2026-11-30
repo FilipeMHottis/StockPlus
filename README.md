@@ -1,92 +1,218 @@
-# Stock Plus
+# 📦 Stock Plus
 
-Sistema de gestão de vendas e controle de estoque desenvolvido para operações de pequeno porte.
+> Sistema de gestão de vendas e controle de estoque desenvolvido para operações de pequeno porte.
 
 O projeto foi desenvolvido com foco em **simplicidade, velocidade, automação e facilidade de manutenção**, evitando funcionalidades desnecessárias para o negócio.
 
 ---
 
-## Objetivo
+## 📸 Demonstração
 
-O Stock Plus é um sistema de vendas voltado principalmente para comercialização em quantidade.
+> Espaço reservado para imagens, GIFs e vídeos de apresentação do sistema. Basta salvar os arquivos em `docs/media/` e descomentar os blocos abaixo.
 
-O sistema possui como principais objetivos:
+### 🖼️ Capturas de Tela
 
-- Gerenciar produtos e categorias.
-- Controlar estoque com rastreabilidade completa.
-- Registrar vendas de forma ágil (com cliente opcional e múltiplas formas de pagamento).
-- Calcular preços automaticamente de acordo com a quantidade total da venda.
-- Gerenciar diferentes formas de pagamento e suas taxas.
-- Controlar clientes (quando identificados).
-- Registrar movimentações de estoque.
-- Registrar alterações importantes através de auditoria.
-- Disponibilizar o sistema em diferentes plataformas.
+| Tela de Vendas (PDV) | Gestão de Estoque |
+| :---: | :---: |
+| *Espaço reservado para foto (`docs/media/pdv-vendas.png`)* | *Espaço reservado para foto (`docs/media/estoque.png`)* |
+<!--
+| ![Tela de Vendas](docs/media/pdv-vendas.png) | ![Gestão de Estoque](docs/media/estoque.png) |
+-->
 
----
+### 🎞️ GIF — Fluxo de Venda Rápida
 
-## Plataformas e Tecnologias
+> *Espaço reservado para GIF animado (`docs/media/venda-rapida.gif`)*
+<!--
+![Demonstração do fluxo de venda](docs/media/venda-rapida.gif)
+-->
 
-### Aplicação Cliente
+### 🎥 Vídeo Demonstrativo
 
-A aplicação será desenvolvida utilizando **Flutter** e terá suporte para:
-
-- Windows
-- Linux
-- Android
-
-### Backend
-
-O backend será desenvolvido em **Python com FastAPI**, executado em um computador **Linux**, e será responsável pelas regras de negócio, autenticação e comunicação entre a aplicação e o banco de dados.
-
-### Banco de Dados
-
-O sistema utilizará **PostgreSQL**, aproveitando suporte nativo a `UUID`, `ENUM`, `JSONB`, transações ACID e constraints de integridade.
+> *Espaço reservado para vídeo (`docs/media/demo.mp4` ou link externo)*
+<!--
+https://github.com/usuario/repo/assets/video-demo.mp4
+-->
 
 ---
 
-## Arquitetura
+## 🎯 Objetivo
 
-O projeto utiliza uma arquitetura separando a aplicação cliente do backend:
+O **Stock Plus** é um sistema de vendas voltado principalmente para **comercialização em quantidade**.
+
+Principais objetivos:
+
+- 🏷️ Gerenciar produtos, categorias e tags.
+- 📊 Controlar saldo e movimentações de estoque com rastreabilidade.
+- ⚡ Registrar vendas rapidamente (com **cliente opcional** e **múltiplas formas de pagamento**).
+- 🧮 Calcular preços automaticamente de acordo com a quantidade total da venda.
+- 💳 Gerenciar diferentes formas de pagamento e suas taxas.
+- 👤 Controlar clientes (quando identificados).
+- 📝 Registrar alterações importantes através de auditoria (`AuditLog`).
+- 🖥️ Disponibilizar o sistema em múltiplas plataformas.
+
+---
+
+## 🛠️ Plataformas e Tecnologias
+
+### 📱 Aplicação Cliente
+Desenvolvida em **Flutter**, com suporte para:
+- 🪟 **Windows**
+- 🐧 **Linux**
+- 🤖 **Android**
+
+### ⚙️ Backend
+Desenvolvido em **Python com FastAPI**, executado em servidor **Linux**, responsável pelas regras de negócio, autenticação, estoque, vendas e configurações.
+
+### 🗄️ Banco de Dados
+Utiliza **PostgreSQL 16** (orquestrado via **Docker Compose** na raiz do projeto), aproveitando suporte nativo a `UUID`, `ENUM`, `JSONB`, transações ACID e constraints de integridade.
+
+---
+
+## 🏗️ Arquitetura
+
+O projeto separa a aplicação cliente do backend e do banco de dados:
 
 ```text
 ┌──────────────────────────────┐
-│          Flutter App         │
+│        📱 Flutter App        │
 │                              │
-│ Windows │ Linux │ Android    │
+│  Windows │ Linux │ Android   │
 └──────────────┬───────────────┘
                │
                │ REST API (HTTPS/JSON)
                ▼
 ┌──────────────────────────────┐
-│     Backend (FastAPI)        │
+│   ⚙️ Backend (FastAPI)       │
 │                              │
-│ Regras de negócio            │
-│ Autenticação                 │
-│ Estoque                      │
-│ Vendas                       │
-│ Configurações                │
+│  • Regras de negócio         │
+│  • Autenticação              │
+│  • Estoque                   │
+│  • Vendas                    │
+│  • Configurações             │
 └──────────────┬───────────────┘
                │
                ▼
 ┌──────────────────────────────┐
-│     Database (PostgreSQL)    │
+│   🗄️ Database (PostgreSQL)   │
 └──────────────────────────────┘
 ```
 
 ---
 
-## Estrutura do Projeto
+## 🚀 Modo de Usar
 
-> **Nota:** Esta estrutura representa a organização inicial do projeto. Os arquivos de código-fonte e configuração (`main.py`, `pyproject.toml`, `main.dart`) serão criados nas próximas etapas.
+### 📋 Pré-requisitos
+
+- **Docker** (com Docker Compose) ou **Podman** (com `podman compose`) — os scripts em `scripts/` detectam automaticamente qual runtime está instalado
+- *Alternativamente:* PostgreSQL 16+ instalado localmente (veja instruções manuais em [database/README.md](database/README.md))
+
+### 🔀 Modos disponíveis para o Banco de Dados
+
+O [docker-compose.yml](docker-compose.yml) na raiz disponibiliza **dois ambientes independentes** (eles podem até rodar ao mesmo tempo sem conflito de porta ou volume):
+
+| Modo | Serviço | Arquivo `.env` | Porta | Banco / Usuário | O que carrega na criação |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| 🟢 **Init Normal** | `postgres` | `.env` *(opcional, baseado em `.env.example`)* | `5432` | `stockplus` / `stockplus` | Schema completo (17 tabelas) + **apenas dados essenciais** (`Open`, `Finished`, `Cancelled`, `Sale`, `Order Cancellation`) |
+| 🧪 **Teste** | `postgres-test` | `.env.test` *(já configurado)* | `5433` | `stockplus_test` / `stockplus_test` | Schema completo + dados essenciais + **dados fictícios completos** (`database/seeds/test_data.sql`) |
+
+---
+
+### 1️⃣ Subindo o Banco no Modo Normal (`init`)
+
+Ideal para uso real ou desenvolvimento limpo sem dados fictícios:
+
+1. *(Opcional)* Copie o modelo de variáveis para personalizar usuário, senha ou porta:
+   ```bash
+   cp .env.example .env
+   ```
+2. Inicie o container:
+   ```bash
+   docker compose up -d postgres
+   ```
+   **Ou usando os scripts em `scripts/`:**
+   - **Windows (PowerShell):**
+     ```powershell
+     ./scripts/db-init.ps1
+     # Para apagar o volume e recriar do zero:
+     ./scripts/db-init.ps1 -Reset
+     ```
+   - **Linux / macOS:**
+     ```bash
+     ./scripts/db-init.sh
+     # Para apagar o volume e recriar do zero:
+     ./scripts/db-init.sh --reset
+     ```
+
+---
+
+### 2️⃣ Subindo o Banco no Modo de Teste (`test`)
+
+Ideal para testar consultas, APIs e regras de negócio usando o arquivo [.env.test](.env.test) já configurado com dados fictícios:
+
+```bash
+docker compose --env-file .env.test --profile test up -d postgres-test
+```
+
+**Ou usando os scripts em `scripts/`:**
+- **Windows (PowerShell):**
+  ```powershell
+  ./scripts/db-test.ps1
+  # Para resetar o banco de teste e recarregar os dados fictícios do zero:
+  ./scripts/db-test.ps1 -Reset
+  ```
+- **Linux / macOS:**
+  ```bash
+  ./scripts/db-test.sh
+  # Para resetar o banco de teste e recarregar os dados fictícios do zero:
+  ./scripts/db-test.sh --reset
+  ```
+
+#### 🧪 O que vem no banco de teste (`database/seeds/test_data.sql`)
+- 👥 **3 usuários fictícios:** `admin.teste` (`ADMIN`), `gerente.teste` (`MANAGER`) e `caixa.teste` (`OPERATOR`).
+- 🏷️ **4 categorias e 3 faixas de preço:** `Tradicional`, `Gourmet`, `Recheado`, `Light` nas faixas `1-19`, `20-49` e `50+`.
+- 🍦 **4 produtos e 3 tags:** com estoque inicial consistente e histórico de produção.
+- 💳 **4 formas de pagamento:** `Dinheiro`, `Pix`, `Cartão de Débito` (1,99%) e `Cartão de Crédito` (4,99% + R$ 0,50).
+- 🧾 **2 vendas de exemplo:** uma **venda rápida sem cliente** com **pagamento múltiplo (Pix + Débito)** na faixa `20-49`, e uma venda **com cliente e desconto** na faixa `1-19`.
+
+---
+
+### 🛠️ Comandos úteis do Docker
+
+```bash
+# Ver status dos containers
+docker compose --profile test ps
+
+# Acompanhar logs do banco normal ou de teste
+docker compose logs -f postgres
+docker compose --profile test logs -f postgres-test
+
+# Acessar o psql no banco normal
+docker compose exec postgres psql -U stockplus -d stockplus
+
+# Acessar o psql no banco de teste
+docker compose --profile test exec postgres-test psql -U stockplus_test -d stockplus_test
+
+# Parar os containers mantendo os dados
+docker compose --profile test down
+```
+
+---
+
+## 📁 Estrutura do Projeto
+
+> **Nota:** A estrutura de pastas e `.gitignore` já está criada. Os arquivos de código-fonte (`main.py`, `pyproject.toml`, `main.dart`) serão adicionados nas próximas etapas.
 
 ```text
 STOCK-PLUS/
 │
+├── .env.example              # Modelo de variáveis do ambiente normal
+├── .env.test                 # Variáveis pré-configuradas para o banco de teste
 ├── .gitignore
+├── docker-compose.yml        # Orquestração Docker (postgres e postgres-test)
 ├── README.md
 ├── database.md
 │
-├── backend/
+├── backend/                  # ⚙️ API Python + FastAPI
 │   ├── .gitignore
 │   ├── app/
 │   │   ├── api/
@@ -100,7 +226,7 @@ STOCK-PLUS/
 │   ├── pyproject.toml
 │   └── README.md
 │
-├── app/
+├── app/                      # 📱 Cliente Flutter (Windows, Linux, Android)
 │   ├── .gitignore
 │   ├── lib/
 │   │   ├── core/
@@ -109,147 +235,125 @@ STOCK-PLUS/
 │   │   ├── services/
 │   │   ├── features/
 │   │   └── main.dart
-│   │
 │   ├── test/
 │   ├── android/
 │   ├── linux/
 │   └── windows/
 │
-├── docs/
-│   ├── architecture/
-│   └── api/
+├── database/                 # 🗄️ Schemas SQL, seeds e testes Python
+│   ├── .gitignore
+│   ├── README.md
+│   ├── requirements-test.txt
+│   ├── init/
+│   │   ├── 01_schema.sql
+│   │   └── 02_essential_seed.sql
+│   ├── seeds/
+│   │   └── test_data.sql
+│   └── tests/
+│       ├── conftest.py
+│       ├── test_01_schema_structure.py
+│       ├── test_02_seed_and_constraints.py
+│       └── test_03_sales_and_stock_operations.py
 │
-└── scripts/
+├── docs/                     # 📚 Documentação e mídia (prints/vídeos/GIFs)
+│   ├── architecture/
+│   ├── api/
+│   └── media/
+│
+└── scripts/                  # ⚡ Atalhos de inicialização do banco
+    ├── db-init.ps1
+    ├── db-init.sh
+    ├── db-test.ps1
+    └── db-test.sh
 ```
 
 ---
 
-## Banco de Dados
+## 🗄️ Banco de Dados
 
-A estrutura do banco de dados está documentada em:
+A modelagem oficial está documentada em [database.md](database.md) e implementada em SQL PostgreSQL na pasta `database/init/`:
 
-`database.md`
-
-O arquivo define:
-
-- Tabelas, tipos e constraints (`NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`).
-- Relacionamentos e chaves estrangeiras.
-- Estrutura de preços por categoria e faixa de quantidade.
-- Pagamentos múltiplos por venda e snapshot histórico de taxas/custos.
-- Controle de estoque e vínculo com pedidos.
-- Auditoria e configurações globais.
-
-O `database.md` deve ser considerado a referência oficial para o modelo de dados do sistema.
+- 📋 17 tabelas com `UUID`, `ENUM`s, `CHECK` constraints, índices e triggers.
+- 💰 Estrutura de preços por categoria e faixa de quantidade.
+- 💳 Pagamentos múltiplos por venda (`SaleOrderPayment`) e snapshot histórico de taxas/custos.
+- 📦 Controle de estoque atômico com histórico imutável e vínculo opcional com `SaleOrder`.
+- 🔍 Auditoria (`AuditLog`) e configurações globais (`Setting`).
 
 ---
 
-## Principais Recursos
+## ✨ Principais Recursos
 
-### Produtos
+### 🏷️ Produtos
+- Cadastro com categoria, tags, descrição e imagem opcionais.
+- Código de barras opcional (`UNIQUE` parcial quando informado).
+- Custo unitário (`unit_cost`) e saldo atual em estoque (`stock_quantity`).
 
-- Cadastro de produtos.
-- Categorias.
-- Código de barras opcional.
-- Descrição e imagem opcionais.
-- Tags.
-- Custo unitário (`unit_cost`).
-- Controle de estoque.
-
-### Vendas
-
-- Registro rápido de vendas (cliente opcional para agilidade no atendimento).
-- Venda de múltiplos produtos.
-- Cálculo automático de preços por faixa de quantidade total do pedido.
-- Descontos e acréscimos em valor monetário.
+### 🛒 Vendas
+- **Atendimento ágil:** cliente opcional (`customer_id NULL`) para vendas rápidas de balcão.
+- Venda de múltiplos produtos com cálculo automático de preços pela quantidade total do pedido.
+- Descontos e acréscimos em valor monetário (R$).
 - **Múltiplas formas de pagamento** em uma mesma venda (ex.: Pix + Cartão, Dinheiro + Pix).
-- Cálculo automático e registro histórico das taxas de pagamento.
+- Cálculo automático e snapshot histórico das taxas de pagamento e custos.
 
-### Preços
-
-Os preços são definidos por categoria e pela quantidade total da venda.
-
-Exemplo:
+### 📊 Preços por Faixa
+Os preços são definidos por **categoria** e pela **quantidade total da venda**:
 
 ```text
-1 - 19 unidades
+ 1 - 19 unidades
 20 - 49 unidades
-50+ unidades
+50+     unidades
 ```
 
-A quantidade total da venda determina a faixa de preço utilizada para os produtos.
+### 📦 Estoque
+- Saldo atual por produto atualizado de forma transacional.
+- Histórico imutável de movimentações (`StockMovement`).
+- Motivos configuráveis (produção, venda, cancelamento, perda, degustação, consumo interno, ajustes).
+- Vínculo com `SaleOrder` para rastrear baixas e estornos.
 
-### Estoque
-
-O estoque possui:
-
-- Saldo atual por produto.
-- Histórico imutável de movimentações.
-- Motivos de movimentação (produção, venda, cancelamento, perda, degustação, consumo interno, ajustes).
-- Vínculo opcional com o pedido (`SaleOrder`) para rastreabilidade de baixas e estornos.
-- Registro do usuário responsável pela movimentação.
-
-### Auditoria
-
-Alterações importantes realizadas no sistema são registradas através da tabela `AuditLog`.
+### 🛡️ Auditoria
+- Alterações importantes registradas em `AuditLog` com estado anterior e novo (`old_data` / `new_data` em `JSONB`).
 
 ---
 
-## Princípios do Projeto
+## 🧭 Princípios do Projeto
 
-O desenvolvimento do Stock Plus segue alguns princípios:
-
-### Simplicidade
-
-Não adicionar funcionalidades sem uma necessidade real.
-
-### Especialização
-
-O sistema deve ser otimizado para o fluxo real do negócio, em vez de tentar funcionar como um ERP genérico.
-
-### Manutenção
-
-O código deve permanecer organizado e fácil de modificar.
-
-### Segurança
-
-Operações importantes devem possuir autenticação e rastreabilidade.
-
-### Automação
-
-Sempre que uma informação puder ser calculada automaticamente, o sistema deve evitar trabalho manual.
+- **🪶 Simplicidade:** não adicionar funcionalidades sem necessidade real.
+- **🎯 Especialização:** otimizado para o fluxo real do negócio em vez de um ERP genérico.
+- **🔧 Manutenção:** código organizado e fácil de evoluir.
+- **🔐 Segurança:** operações importantes com autenticação e rastreabilidade.
+- **🤖 Automação:** tudo o que puder ser calculado automaticamente evita trabalho manual.
 
 ---
 
-## Status do Projeto
+## 📊 Status do Projeto
 
-🚧 Em desenvolvimento
+🚧 **Em desenvolvimento**
 
-### Atualmente
-
-- [x] Definição inicial do modelo de banco de dados
-- [x] Definição das tabelas principais e relacionamentos
-- [x] Revisão do modelo (cliente opcional, pagamento múltiplo, snapshots históricos)
-- [x] Estrutura inicial do projeto
+- [x] Definição inicial e revisão do modelo de banco de dados ([database.md](database.md))
+- [x] Estrutura inicial do projeto e `.gitignore`
+- [x] Estrutura do banco de dados (Docker Compose na raiz, schema SQL, init essencial e modo de teste)
 - [ ] Configuração do backend (Python + FastAPI)
-- [ ] Configuração do banco de dados (PostgreSQL + Alembic)
+- [ ] Configuração das migrações (Alembic)
 - [ ] Estrutura inicial do Flutter
 - [ ] Sistema de autenticação
-- [ ] Cadastro de produtos
+- [ ] Cadastro de produtos e preços
 - [ ] Controle de estoque
-- [ ] Sistema de vendas
+- [ ] Sistema de vendas (cliente opcional + pagamento múltiplo)
 - [ ] Relatórios
 
 ---
 
-## Documentação
+## 📚 Documentação
 
 | Documento | Descrição |
-|-----------|-----------|
-| `README.md` | Visão geral do projeto |
-| `database.md` | Modelo e relacionamentos do banco de dados |
+| :--- | :--- |
+| [README.md](README.md) | Visão geral, demonstração e modo de usar do projeto |
+| [database.md](database.md) | Modelo conceitual e especificação das 17 tabelas |
+| [database/README.md](database/README.md) | Guia detalhado dos modos `init` e `test` e mapeamento SQL |
+| [backend/README.md](backend/README.md) | Estrutura planejada da API Python + FastAPI |
 
 ---
 
-## Licença
+## 🔒 Licença
 
 Projeto privado.

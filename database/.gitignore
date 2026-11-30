@@ -1,0 +1,17 @@
+# Variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# Ambiente Python de testes e caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dados locais e backups
+pgdata/
+data/
+backups/
+*.dump
+*.bak
