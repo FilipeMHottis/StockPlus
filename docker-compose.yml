@@ -41,6 +41,23 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    profiles: ["api"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stockplus-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+pg8000://${POSTGRES_USER:-stockplus}:${POSTGRES_PASSWORD:-stockplus_dev_password}@postgres:5432/${POSTGRES_DB:-stockplus}
+      SECRET_KEY: ${BACKEND_SECRET_KEY:-dev-only-insecure-change-me-in-production-min-32-chars}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
 volumes:
   stockplus_pgdata:
     name: stockplus_pgdata

@@ -260,7 +260,9 @@ STOCK-PLUS/
 │   ├── api/
 │   └── media/
 │
-└── scripts/                  # ⚡ Atalhos de inicialização do banco
+└── scripts/                  # ⚡ Atalhos de inicialização (banco e backend)
+    ├── backend-start.ps1
+    ├── backend-start.sh
     ├── db-init.ps1
     ├── db-init.sh
     ├── db-test.ps1
@@ -331,14 +333,13 @@ Os preços são definidos por **categoria** e pela **quantidade total da venda**
 
 - [x] Definição inicial e revisão do modelo de banco de dados ([database.md](database.md))
 - [x] Estrutura inicial do projeto e `.gitignore`
-- [x] Estrutura do banco de dados (Docker Compose na raiz, schema SQL, init essencial e modo de teste)
-- [ ] Configuração do backend (Python + FastAPI)
-- [ ] Configuração das migrações (Alembic)
+- [x] Estrutura do banco de dados (Docker Compose na raiz, schema SQL, init essencial, modo de teste e testes Python)
+- [x] Configuração do backend (Python + FastAPI + SQLAlchemy + Alembic + JWT/Argon2id + testes)
 - [ ] Estrutura inicial do Flutter
-- [ ] Sistema de autenticação
-- [ ] Cadastro de produtos e preços
-- [ ] Controle de estoque
-- [ ] Sistema de vendas (cliente opcional + pagamento múltiplo)
+- [x] Sistema de autenticação (API JWT + Argon2id + RBAC)
+- [x] Cadastro de produtos e preços (API)
+- [x] Controle de estoque (API)
+- [x] Sistema de vendas (API: cliente opcional + pagamento múltiplo + estorno)
 - [ ] Relatórios
 
 ---
