@@ -132,15 +132,15 @@ Ideal para uso real ou desenvolvimento limpo sem dados fictícios:
    **Ou usando os scripts em `scripts/`:**
    - **Windows (PowerShell):**
      ```powershell
-     ./scripts/db-init.ps1
+     ./scripts/windows/db-init.ps1
      # Para apagar o volume e recriar do zero:
-     ./scripts/db-init.ps1 -Reset
+     ./scripts/windows/db-init.ps1 -Reset
      ```
    - **Linux / macOS:**
      ```bash
-     ./scripts/db-init.sh
+     ./scripts/linux/db-init.sh
      # Para apagar o volume e recriar do zero:
-     ./scripts/db-init.sh --reset
+     ./scripts/linux/db-init.sh --reset
      ```
 
 ---
@@ -156,15 +156,15 @@ docker compose --env-file .env.test --profile test up -d postgres-test
 **Ou usando os scripts em `scripts/`:**
 - **Windows (PowerShell):**
   ```powershell
-  ./scripts/db-test.ps1
+  ./scripts/windows/db-test.ps1
   # Para resetar o banco de teste e recarregar os dados fictícios do zero:
-  ./scripts/db-test.ps1 -Reset
+  ./scripts/windows/db-test.ps1 -Reset
   ```
 - **Linux / macOS:**
   ```bash
-  ./scripts/db-test.sh
+  ./scripts/linux/db-test.sh
   # Para resetar o banco de teste e recarregar os dados fictícios do zero:
-  ./scripts/db-test.sh --reset
+  ./scripts/linux/db-test.sh --reset
   ```
 
 #### 🧪 O que vem no banco de teste (`database/seeds/test_data.sql`)
@@ -260,13 +260,24 @@ STOCK-PLUS/
 │   ├── api/
 │   └── media/
 │
-└── scripts/                  # ⚡ Atalhos de inicialização (banco e backend)
-    ├── backend-start.ps1
-    ├── backend-start.sh
-    ├── db-init.ps1
-    ├── db-init.sh
-    ├── db-test.ps1
-    └── db-test.sh
+└── scripts/                  # ⚡ Atalhos organizados por SO (banco, backend e testes)
+    ├── README.md
+    ├── windows/
+    │   ├── backend-start.ps1
+    │   ├── db-init.ps1
+    │   ├── db-test.ps1
+    │   └── test/
+    │       ├── test-all.ps1
+    │       ├── test-backend.ps1
+    │       └── test-db.ps1
+    └── linux/
+        ├── backend-start.sh
+        ├── db-init.sh
+        ├── db-test.sh
+        └── test/
+            ├── test-all.sh
+            ├── test-backend.sh
+            └── test-db.sh
 ```
 
 ---
@@ -351,7 +362,8 @@ Os preços são definidos por **categoria** e pela **quantidade total da venda**
 | [README.md](README.md) | Visão geral, demonstração e modo de usar do projeto |
 | [database.md](database.md) | Modelo conceitual e especificação das 17 tabelas |
 | [database/README.md](database/README.md) | Guia detalhado dos modos `init` e `test` e mapeamento SQL |
-| [backend/README.md](backend/README.md) | Estrutura planejada da API Python + FastAPI |
+| [backend/README.md](backend/README.md) | Guia da API Python + FastAPI (modo teste, produção e testes) |
+| [scripts/README.md](scripts/README.md) | Guia de todos os scripts (`windows/`, `linux/` e `test/`) |
 
 ---
 

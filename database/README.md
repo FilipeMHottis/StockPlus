@@ -33,8 +33,8 @@ Existem **dois modos independentes** para iniciar o banco de dados (os scripts e
 
 | Modo | Comando (Docker) | Script Windows | Script Linux/macOS | Porta | Banco |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| 🟢 **Init Normal** | `docker compose up -d postgres` | `./scripts/db-init.ps1` | `./scripts/db-init.sh` | `5432` | `stockplus` |
-| 🧪 **Teste** | `docker compose --env-file .env.test --profile test up -d postgres-test` | `./scripts/db-test.ps1` | `./scripts/db-test.sh` | `5433` | `stockplus_test` |
+| 🟢 **Init Normal** | `docker compose up -d postgres` | `./scripts/windows/db-init.ps1` | `./scripts/linux/db-init.sh` | `5432` | `stockplus` |
+| 🧪 **Teste** | `docker compose --env-file .env.test --profile test up -d postgres-test` | `./scripts/windows/db-test.ps1` | `./scripts/linux/db-test.sh` | `5433` | `stockplus_test` |
 
 ### 1️⃣ Modo Normal (`init`)
 
@@ -46,8 +46,8 @@ Sobe o banco limpo apenas com o schema e os dados estruturais indispensáveis (`
    docker compose up -d postgres
    ```
 3. Para apagar o volume e recriar do zero em desenvolvimento:
-   - Windows: `./scripts/db-init.ps1 -Reset`
-   - Linux/macOS: `./scripts/db-init.sh --reset`
+   - Windows: `./scripts/windows/db-init.ps1 -Reset`
+   - Linux/macOS: `./scripts/linux/db-init.sh --reset`
 
 **Credenciais padrão (`.env.example`):**
 - **Host:** `localhost` | **Porta:** `5432`
@@ -66,8 +66,8 @@ docker compose --env-file .env.test --profile test up -d postgres-test
 ```
 
 Para limpar o banco de teste e recarregar os dados fictícios do zero:
-- Windows: `./scripts/db-test.ps1 -Reset`
-- Linux/macOS: `./scripts/db-test.sh --reset`
+- Windows: `./scripts/windows/db-test.ps1 -Reset`
+- Linux/macOS: `./scripts/linux/db-test.sh --reset`
 
 **Credenciais padrão (`.env.test`):**
 - **Host:** `localhost` | **Porta:** `5433`
@@ -94,18 +94,17 @@ docker compose --profile test exec postgres-test psql -U stockplus_test -d stock
 
 A pasta `database/tests/` contém testes em **Python (`pytest` + `pg8000`)** que se conectam exclusivamente ao banco de teste (`.env.test`, porta `5433`) e usam `ROLLBACK` automático ao final de cada teste para não alterar os dados iniciais.
 
-1. Certifique-se de que o banco de teste está rodando:
-   ```powershell
-   ./scripts/db-test.ps1
-   ```
-2. *(Primeira vez)* Crie a `.venv` e instale as dependências de teste:
+1. Execute o atalho que já sobe o banco de teste e roda o `pytest`:
+   - Windows: `./scripts/windows/test/test-db.ps1`
+   - Linux/macOS: `./scripts/linux/test/test-db.sh`
+2. *(Primeira vez)* Se ainda não criou a `.venv` de testes do banco:
    ```powershell
    python -m venv database/.venv
    database/.venv/Scripts/python.exe -m pip install -r database/requirements-test.txt
    ```
-3. Execute a suíte de testes:
+3. Ou execute o `pytest` manualmente:
    ```powershell
-   database/.venv/Scripts/pytest.exe database/tests -v
+   database/.venv/Scripts/python.exe -m pytest database/tests -v
    ```
 
 ---

@@ -62,15 +62,15 @@ Para testar tudo com dados fictícios prontos (produtos, categorias, faixas de p
 
 - **Windows (PowerShell):**
   ```powershell
-  ./scripts/backend-start.ps1 -Mode test
+  ./scripts/windows/backend-start.ps1 -Mode test
   # Use -ResetDb para recriar o banco de teste limpo antes de subir:
-  ./scripts/backend-start.ps1 -Mode test -ResetDb
+  ./scripts/windows/backend-start.ps1 -Mode test -ResetDb
   ```
 - **Linux / macOS:**
   ```bash
-  ./scripts/backend-start.sh --mode test
+  ./scripts/linux/backend-start.sh --mode test
   # Use --reset-db para recriar o banco de teste limpo antes de subir:
-  ./scripts/backend-start.sh --mode test --reset-db
+  ./scripts/linux/backend-start.sh --mode test --reset-db
   ```
 
 Esse comando automaticamente:
@@ -101,11 +101,11 @@ Usa o banco limpo (`db-init`, porta `5432`, apenas com status e motivos essencia
    ```
 3. Inicie o backend:
    - **Localmente sem reload:**
-     - Windows: `./scripts/backend-start.ps1 -Mode prod`
-     - Linux/macOS: `./scripts/backend-start.sh --mode prod`
+     - Windows: `./scripts/windows/backend-start.ps1 -Mode prod`
+     - Linux/macOS: `./scripts/linux/backend-start.sh --mode prod`
    - **Tudo em containers (PostgreSQL + Backend via Docker/Podman):**
-     - Windows: `./scripts/backend-start.ps1 -Mode prod -Docker`
-     - Linux/macOS: `./scripts/backend-start.sh --mode prod --docker`
+     - Windows: `./scripts/windows/backend-start.ps1 -Mode prod -Docker`
+     - Linux/macOS: `./scripts/linux/backend-start.sh --mode prod --docker`
 
 ### 📖 Documentação Interativa (Swagger / ReDoc)
 Com a API em execução:
@@ -119,8 +119,12 @@ Com a API em execução:
 
 Os testes conectam automaticamente ao banco de teste (`../.env.test`, porta `5433`) usando savepoints com `ROLLBACK` automático ao final de cada teste:
 
+- **Atalho Windows:** `./scripts/windows/test/test-backend.ps1` (ou `test-all.ps1`)
+- **Atalho Linux/macOS:** `./scripts/linux/test/test-backend.sh` (ou `test-all.sh`)
+
+Ou manualmente:
 ```powershell
-./scripts/db-test.ps1
+./scripts/windows/db-test.ps1
 cd backend
-.venv/Scripts/pytest.exe -v
+.venv/Scripts/python.exe -m pytest -v
 ```

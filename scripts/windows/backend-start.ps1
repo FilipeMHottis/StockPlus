@@ -7,7 +7,7 @@
 )
 
 $ErrorActionPreference = "Stop"
-$RootDir = Split-Path -Parent $PSScriptRoot
+$RootDir = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $BackendDir = Join-Path $RootDir "backend"
 Set-Location $RootDir
 
@@ -38,7 +38,6 @@ if ($Mode -eq "test") {
         & (Join-Path $PSScriptRoot "db-test.ps1")
     }
 
-    # Aguarda PostgreSQL de teste responder
     $runtime = if (Get-Command docker -ErrorAction SilentlyContinue) { "docker" } else { "podman" }
     for ($i = 0; $i -lt 20; $i++) {
         & $runtime exec stockplus-postgres-test pg_isready -U stockplus_test -d stockplus_test *> $null
@@ -46,7 +45,6 @@ if ($Mode -eq "test") {
         Start-Sleep -Seconds 1
     }
 
-    # Carrega variáveis de .env.test e aponta a API para o banco de teste
     $envTestPath = Join-Path $RootDir ".env.test"
     $envMap = @{}
     Get-Content $envTestPath | ForEach-Object {
@@ -65,7 +63,6 @@ if ($Mode -eq "test") {
     $env:DATABASE_URL = "postgresql+pg8000://${dbUser}:${dbPass}@127.0.0.1:${dbPort}/${dbName}"
 
     Set-Location $BackendDir
-    # Garante senha padrão 'teste123' nos usuários fictícios para login imediato no /docs
     & $VenvPython -m app.core.seed_admin --seed-test-users
 
     Write-Host "Iniciando FastAPI em MODO DE TESTE -> http://127.0.0.1:$Port/docs" -ForegroundColor Green

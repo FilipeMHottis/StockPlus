@@ -31,7 +31,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BACKEND_DIR="$ROOT_DIR/backend"
 cd "$ROOT_DIR"
 
@@ -60,9 +61,9 @@ fi
 if [[ "$MODE" == "test" ]]; then
   echo "Preparando banco de TESTE (.env.test, porta 5433)..."
   if [[ "$RESET_DB" == true ]]; then
-    "$ROOT_DIR/scripts/db-test.sh" --reset
+    "$SCRIPT_DIR/db-test.sh" --reset
   else
-    "$ROOT_DIR/scripts/db-test.sh"
+    "$SCRIPT_DIR/db-test.sh"
   fi
 
   for _ in {1..20}; do
@@ -89,9 +90,9 @@ if [[ "$MODE" == "test" ]]; then
 elif [[ "$MODE" == "prod" ]]; then
   echo "Preparando banco NORMAL (porta 5432)..."
   if [[ "$RESET_DB" == true ]]; then
-    "$ROOT_DIR/scripts/db-init.sh" --reset
+    "$SCRIPT_DIR/db-init.sh" --reset
   else
-    "$ROOT_DIR/scripts/db-init.sh"
+    "$SCRIPT_DIR/db-init.sh"
   fi
 
   if [[ ! -f "$BACKEND_DIR/.env" ]]; then
